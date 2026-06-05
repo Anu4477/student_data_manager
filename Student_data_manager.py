@@ -1,11 +1,11 @@
 class Student:
-    def __init__(self, roll_no, name, age):
+    def __init__(self, roll_no, name, branch):
         self.roll_no = roll_no
         self.name = name
-        self.age = age
+        self.branch = branch
 
     def __str__(self):
-        return f"Roll No: {self.roll_no}, Name: {self.name}, Age: {self.age}"
+        return f"Roll No: {self.roll_no}, Name: {self.name}, branch: {self.branch}"
 
 
 class StudentManager:
@@ -15,9 +15,9 @@ class StudentManager:
     def add_student(self):
         roll_no = input("Enter Roll No: ")
         name = input("Enter Name: ")
-        age = int(input("Enter Age: "))
+        branch = input("Enter Branch: ")
 
-        self.students.append(Student(roll_no, name, age))
+        self.students.append(Student(roll_no, name, branch))
         print("Student Added Successfully!")
 
     def view_students(self):
@@ -44,7 +44,7 @@ class StudentManager:
         for student in self.students:
             if student.roll_no == roll_no:
                 student.name = input("Enter New Name: ")
-                student.age = int(input("Enter New Age: "))
+                student.branch = input("Enter New Branch: ")
                 print("Record Updated Successfully!")
                 return
 
